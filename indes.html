@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health & Fitness Notepad | مفكرة الصحة واللياقة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .language-switcher {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid transparent;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: #2c3e50;
+            border-color: #667eea;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .left-column {
+            flex: 1;
+            min-width: 350px;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .left-column h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 22px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            color: #495057;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .input-group .unit {
+            font-size: 12px;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.4);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f3f5 100%);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .stat-card h3 {
+            font-size: 13px;
+            color: #6c757d;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #6c757d;
+        }
+
+        .summary-box {
+            margin-top: 20px;
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .summary-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        #healthSummary {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #495057;
+        }
+
+        .bmi-meal-plan {
+            margin-top: 20px;
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+
+        .bmi-meal-plan h3 {
+            color: #155724;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        #bmiMealPlan {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #155724;
+        }
+
+        .right-column {
+            flex: 1;
+            min-width: 350px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .feature-box {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid #e9ecef;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f1f3f5;
+            padding-bottom: 10px;
+        }
+
+        .feature-header h3 {
+            color: #2c3e50;
+            font-size: 18px;
+            flex: 1;
+        }
+
+        .feature-icon {
+            font-size: 24px;
+        }
+
+        .feature-content {
+            flex: 1;
+            min-height: 200px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .diet-option, .workout-option, .sport-option {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #dee2e6;
+        }
+
+        .diet-option:hover, .workout-option:hover, .sport-option:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .diet-option h4, .workout-option h4, .sport-option h4 {
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .diet-option p, .workout-option p, .sport-option p {
+            font-size: 12px;
+            color: #6c757d;
+        }
+
+        .diet-option:hover p, .workout-option:hover p, .sport-option:hover p {
+            color: white;
+        }
+
+        .notes-textarea {
+            width: 100%;
+            height: 100px;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            resize: vertical;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .notes-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .save-btn {
+            background: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .save-btn:hover {
+            background: #218838;
+        }
+
+        .weight-history {
+            margin-top: 15px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .weight-entry {
+            background: #f8f9fa;
+            padding: 8px 12px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+            font-size: 12px;
+            border-left: 3px solid #667eea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .delete-weight {
+            color: #dc3545;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 0 5px;
+        }
+
+        .delete-weight:hover {
+            color: #bd2130;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #6c757d;
+        }
+
+        .close-btn:hover {
+            color: #dc3545;
+        }
+
+        .plan-section {
+            margin-bottom: 25px;
+        }
+
+        .plan-section h4 {
+            background: #2c3e50;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .plan-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .plan-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .status-message {
+            font-size: 12px;
+            margin-top: 5px;
+            color: #28a745;
+            text-align: center;
+        }
+
+        .rtl {
+            direction: rtl;
+            text-align: right;
+        }
+
+        .rtl .language-switcher {
+            left: auto;
+            right: 20px;
+        }
+
+        .rtl .summary-box {
+            border-left: none;
+            border-right: 4px solid #ffc107;
+        }
+
+        .rtl .bmi-meal-plan {
+            border-left: none;
+            border-right: 4px solid #28a745;
+        }
+
+        .rtl .weight-entry {
+            border-left: none;
+            border-right: 3px solid #667eea;
+        }
+
+        .rtl .diet-option:hover, .rtl .workout-option:hover, .rtl .sport-option:hover {
+            transform: translateX(-5px);
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .right-column {
+                grid-template-columns: 1fr;
+            }
+            
+            .language-switcher {
+                position: relative;
+                top: 0;
+                left: 0;
+                right: 0;
+                justify-content: center;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="language-switcher">
+                <button id="langEn" class="lang-btn active" onclick="switchLanguage('en')">English</button>
+                <button id="langAr" class="lang-btn" onclick="switchLanguage('ar')">العربية</button>
+            </div>
+            <h1 id="headerTitle">📝 Health & Fitness Notepad</h1>
+            <p id="headerSubtitle">Track your health metrics and get personalized recommendations</p>
+        </div>
+
+        <div class="main-content">
+            <!-- LEFT COLUMN - CALCULATOR -->
+            <div class="left-column">
+                <h2 id="calculatorTitle">📊 Health Calculator</h2>
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label id="heightLabel">📏 Height</label>
+                        <input type="number" id="height" placeholder="Enter your height" step="0.1" min="0" value="170">
+                        <span class="unit" id="heightUnit">centimeters (cm)</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label id="weightLabel">⚖️ Weight</label>
+                        <input type="number" id="weight" placeholder="Enter your weight" step="0.1" min="0" value="70">
+                        <span class="unit" id="weightUnit">kilograms (kg)</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label id="ageLabel">🎂 Age</label>
+                        <input type="number" id="age" placeholder="Enter your age" min="0" max="150" value="30">
+                        <span class="unit" id="ageUnit">years</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label id="stepsLabel">👣 Daily Steps</label>
+                        <input type="number" id="steps" placeholder="Steps per day" step="1" min="0" value="4000">
+                        <span class="unit" id="stepsUnit">meters walked</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label id="waterLabel">💧 Water Intake</label>
+                        <input type="number" id="water" placeholder="Water per day" step="0.1" min="0" value="2">
+                        <span class="unit" id="waterUnit">liters (L)</span>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="calculateHealth()" id="calculateBtn">Calculate Health</button>
+                    <button class="btn btn-secondary" onclick="resetForm()" id="resetBtn">Reset All</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="bmiTitle">BMI</h3>
+                        <div class="stat-value" id="bmiValue">-</div>
+                        <div class="stat-label" id="bmiCategory">Not calculated</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3 id="caloriesTitle">Calories</h3>
+                        <div class="stat-value" id="caloriesValue">-</div>
+                        <div class="stat-label" id="caloriesLabel">kcal from walking</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3 id="stepsStatTitle">Daily Steps</h3>
+                        <div class="stat-value" id="stepsValue">-</div>
+                        <div class="stat-label" id="stepsStatLabel">meters</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3 id="waterStatTitle">Water</h3>
+                        <div class="stat-value" id="waterValue">-</div>
+                        <div class="stat-label" id="waterStatLabel">liters</div>
+                    </div>
+                </div>
+
+                <div class="summary-box">
+                    <h3 id="summaryTitle">📋 Quick Health Summary</h3>
+                    <div id="healthSummary">
+                        Click "Calculate Health" to see your summary
+                    </div>
+                </div>
+
+                <div class="bmi-meal-plan" id="bmiMealPlanContainer" style="display: none;">
+                    <h3 id="bmiMealTitle">🍽️ BMI-Based Meal Plan</h3>
+                    <div id="bmiMealPlan"></div>
+                    <button class="btn btn-success" onclick="showBMIMealPlanModal()" style="margin-top: 10px; width: 100%; padding: 10px;" id="viewFullPlanBtn">
+                        View Full Meal Plan
+                    </button>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN - FEATURE BOXES -->
+            <div class="right-column">
+                <!-- BOX 1: DIET PLANS -->
+                <div class="feature-box">
+                    <div class="feature-header">
+                        <span class="feature-icon">🥗</span>
+                        <h3 id="dietTitle">Diet Plans</h3>
+                    </div>
+                    <div class="feature-content">
+                        <div class="diet-option" onclick="showDietPlan('weight-loss')">
+                            <h4 id="weightLossTitle">🔥 Weight Loss</h4>
+                            <p id="weightLossDesc">Calorie deficit, high protein, low carb</p>
+                        </div>
+                        <div class="diet-option" onclick="showDietPlan('muscle-gain')">
+                            <h4 id="muscleGainTitle">💪 Muscle Building</h4>
+                            <p id="muscleGainDesc">Calorie surplus, high protein, complex carbs</p>
+                        </div>
+                        <div class="diet-option" onclick="showDietPlan('normal')">
+                            <h4 id="normalDietTitle">⚖️ Normal Diet</h4>
+                            <p id="normalDietDesc">Balanced macros, maintenance calories</p>
+                        </div>
+                        <div class="diet-option" onclick="showDietPlan('keto')">
+                            <h4 id="ketoTitle">🥑 Keto Diet</h4>
+                            <p id="ketoDesc">High fat, moderate protein, low carb</p>
+                        </div>
+                        <div class="diet-option" onclick="showDietPlan('diabetic')">
+                            <h4 id="diabeticTitle">🩺 Diabetic Diet</h4>
+                            <p id="diabeticDesc">Low glycemic index, balanced carbs, high fiber</p>
+                        </div>
+                        <div class="diet-option" onclick="showDietPlan('heart-disease')">
+                            <h4 id="heartDiseaseTitle">❤️ Heart Disease</h4>
+                            <p id="heartDiseaseDesc">Low sodium, low saturated fat, heart-healthy foods</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOX 2: WORKOUT PLANS -->
+                <div class="feature-box">
+                    <div class="feature-header">
+                        <span class="feature-icon">🏋️</span>
+                        <h3 id="workoutTitle">Workout Plans</h3>
+                    </div>
+                    <div class="feature-content">
+                        <div class="workout-option" onclick="showWorkoutPlan('bulk')">
+                            <h4 id="bulkTitle">📈 Bulk</h4>
+                            <p id="bulkDesc">Heavy weights, low reps, progressive overload</p>
+                        </div>
+                        <div class="workout-option" onclick="showWorkoutPlan('cut')">
+                            <h4 id="cutTitle">📉 Cut</h4>
+                            <p id="cutDesc">Higher reps, cardio, HIIT, maintenance</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOX 3: SPORTS TRAINING -->
+                <div class="feature-box">
+                    <div class="feature-header">
+                        <span class="feature-icon">⚽</span>
+                        <h3 id="sportsTitle">Sports Training</h3>
+                    </div>
+                    <div class="feature-content">
+                        <div class="sport-option" onclick="showSportPlan('soccer')">
+                            <h4>⚽ Soccer</h4>
+                            <p id="soccerDesc">Endurance, agility, shooting, passing drills</p>
+                        </div>
+                        <div class="sport-option" onclick="showSportPlan('volleyball')">
+                            <h4>🏐 Volleyball</h4>
+                            <p id="volleyballDesc">Serving, spiking, blocking, defensive drills</p>
+                        </div>
+                        <div class="sport-option" onclick="showSportPlan('basketball')">
+                            <h4>🏀 Basketball</h4>
+                            <p id="basketballDesc">Dribbling, shooting, defense, conditioning</p>
+                        </div>
+                        <div class="sport-option" onclick="showSportPlan('tennis')">
+                            <h4>🎾 Tennis</h4>
+                            <p id="tennisDesc">Groundstrokes, serve, volley, footwork</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOX 4: NOTES & WEIGHT TRACKER -->
+                <div class="feature-box">
+                    <div class="feature-header">
+                        <span class="feature-icon">📝</span>
+                        <h3 id="notesWeightTitle">Notes & Weight</h3>
+                    </div>
+                    <div class="feature-content">
+                        <textarea id="userNotes" class="notes-textarea" placeholder="Write your fitness notes here..."></textarea>
+                        <button class="save-btn" onclick="saveNotes()" id="saveNotesBtn">💾 Save Notes</button>
+                        <div id="notesSaveStatus" class="status-message"></div>
+                        
+                        <div style="margin-top: 20px; border-top: 1px solid #dee2e6; padding-top: 15px;">
+                            <div class="input-group">
+                                <label id="trackWeightLabel">Track Your Weight</label>
+                                <input type="number" id="trackerWeight" placeholder="Enter weight" step="0.1" min="0" style="padding: 10px;">
+                                <span class="unit" id="trackWeightUnit">kilograms (kg)</span>
+                            </div>
+                            <button class="btn btn-primary" onclick="addWeightEntry()" style="padding: 10px; width: 100%; margin-top: 10px;" id="addWeightBtn">➕ Add Entry</button>
+                            <div id="weightHistory" class="weight-history"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Plan Details</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============ GLOBAL VARIABLES ============
+        let currentLanguage = 'en';
+        let weightEntries = [];
+
+        // ============ TRANSLATIONS ============
+        const translations = {
+            en: {
+                // Header
+                headerTitle: "📝 Health & Fitness Notepad",
+                headerSubtitle: "Track your health metrics and get personalized recommendations",
+                
+                // Calculator
+                calculatorTitle: "📊 Health Calculator",
+                heightLabel: "📏 Height",
+                heightUnit: "centimeters (cm)",
+                weightLabel: "⚖️ Weight",
+                weightUnit: "kilograms (kg)",
+                ageLabel: "🎂 Age",
+                ageUnit: "years",
+                stepsLabel: "👣 Daily Steps",
+                stepsUnit: "meters walked",
+                waterLabel: "💧 Water Intake",
+                waterUnit: "liters (L)",
+                calculateBtn: "Calculate Health",
+                resetBtn: "Reset All",
+                
+                // Stats
+                bmiTitle: "BMI",
+                bmiNotCalculated: "Not calculated",
+                caloriesTitle: "Calories",
+                caloriesLabel: "kcal from walking",
+                stepsStatTitle: "Daily Steps",
+                stepsStatLabel: "meters",
+                waterStatTitle: "Water",
+                waterStatLabel: "liters",
+                
+                // Summary
+                summaryTitle: "📋 Quick Health Summary",
+                summaryDefault: 'Click "Calculate Health" to see your summary',
+                
+                // BMI Meal Plan
+                bmiMealTitle: "🍽️ BMI-Based Meal Plan",
+                viewFullPlanBtn: "View Full Meal Plan",
+                
+                // Diet Plans
+                dietTitle: "Diet Plans",
+                weightLossTitle: "🔥 Weight Loss",
+                weightLossDesc: "Calorie deficit, high protein, low carb",
+                muscleGainTitle: "💪 Muscle Building",
+                muscleGainDesc: "Calorie surplus, high protein, complex carbs",
+                normalDietTitle: "⚖️ Normal Diet",
+                normalDietDesc: "Balanced macros, maintenance calories",
+                ketoTitle: "🥑 Keto Diet",
+                ketoDesc: "High fat, moderate protein, low carb",
+                diabeticTitle: "🩺 Diabetic Diet",
+                diabeticDesc: "Low glycemic index, balanced carbs, high fiber",
+                heartDiseaseTitle: "❤️ Heart Disease Diet",
+                heartDiseaseDesc: "Low sodium, low saturated fat, heart-healthy foods",
+                
+                // Workout Plans
+                workoutTitle: "Workout Plans",
+                bulkTitle: "📈 Bulk",
+                bulkDesc: "Heavy weights, low reps, progressive overload",
+                cutTitle: "📉 Cut",
+                cutDesc: "Higher reps, cardio, HIIT, maintenance",
+                
+                // Sports Training
+                sportsTitle: "Sports Training",
+                soccerDesc: "Endurance, agility, shooting, passing drills",
+                volleyballDesc: "Serving, spiking, blocking, defensive drills",
+                basketballDesc: "Dribbling, shooting, defense, conditioning",
+                tennisDesc: "Groundstrokes, serve, volley, footwork",
+                
+                // Notes & Weight
+                notesWeightTitle: "Notes & Weight",
+                notesPlaceholder: "Write your fitness notes here...",
+                saveNotesBtn: "💾 Save Notes",
+                notesSaved: "✅ Notes saved successfully!",
+                notesEmpty: "⚠️ Please write something before saving",
+                trackWeightLabel: "Track Your Weight",
+                trackWeightUnit: "kilograms (kg)",
+                addWeightBtn: "➕ Add Entry",
+                noWeightEntries: "No weight entries yet",
+                recentWeights: "📊 Recent Weights",
+                
+                // BMI Categories
+                underweight: "Underweight",
+                normal: "Normal",
+                overweight: "Overweight",
+                obese: "Obese",
+                enterHeightWeight: "Enter height & weight",
+                
+                // Diet Plan Titles
+                weightLossPlan: "🔥 Weight Loss Diet Plan",
+                muscleGainPlan: "💪 Muscle Building Diet Plan",
+                normalDietPlan: "⚖️ Normal Balanced Diet",
+                ketoPlan: "🥑 Keto Diet Plan",
+                diabeticPlan: "🩺 Diabetic Diet Plan",
+                heartDiseasePlan: "❤️ Heart Disease Diet Plan",
+                
+                // Workout Plan Titles
+                bulkPlan: "📈 Bulk Workout Plan",
+                cutPlan: "📉 Cut Workout Plan",
+                
+                // Sport Plan Titles
+                soccerPlan: "⚽ Soccer Training Program",
+                volleyballPlan: "🏐 Volleyball Training Program",
+                basketballPlan: "🏀 Basketball Training Program",
+                tennisPlan: "🎾 Tennis Training Program",
+                
+                // BMI Meal Plan Titles
+                underweightPlan: "Underweight - Weight Gain Plan",
+                normalPlan: "Normal - Maintenance Plan",
+                overweightPlan: "Overweight - Weight Loss Plan",
+                obesePlan: "Obese - Advanced Weight Loss Plan",
+                
+                // Diet Plan Content
+                weightLossContent: {
+                    breakfast: "2 boiled eggs, 1 slice whole grain toast, 1 apple",
+                    lunch: "Grilled chicken breast (150g), mixed greens, olive oil, quinoa (100g)",
+                    dinner: "Baked salmon (150g), steamed broccoli, sweet potato (150g)",
+                    snacks: "Greek yogurt, almonds (15g), berries"
+                },
+                muscleGainContent: {
+                    breakfast: "3 whole eggs, oatmeal with banana, whey protein",
+                    lunch: "Chicken breast (200g), brown rice (200g), avocado, vegetables",
+                    dinner: "Lean beef (200g), sweet potato, asparagus, olive oil",
+                    snacks: "Protein shake, banana, peanut butter"
+                },
+                normalDietContent: {
+                    breakfast: "Oatmeal with fruits, 2 boiled eggs, coffee",
+                    lunch: "Tuna sandwich on whole grain, mixed salad, apple",
+                    dinner: "Grilled fish, quinoa, roasted vegetables",
+                    snacks: "Fruits, nuts, yogurt"
+                },
+                ketoContent: {
+                    breakfast: "Scrambled eggs with butter, avocado, cheese",
+                    lunch: "Large salad with chicken, olive oil, cheese, nuts",
+                    dinner: "Salmon with asparagus, cauliflower rice with butter",
+                    snacks: "Cheese, macadamia nuts, keto fat bombs"
+                },
+                diabeticContent: {
+                    breakfast: "2 boiled eggs, 1 slice brown bread, 1/2 avocado, unsweetened tea",
+                    lunch: "Grilled chicken breast (120g), 1 cup broccoli, 1/2 cup quinoa, lemon salad",
+                    dinner: "Grilled fish (120g), 1 cup cooked spinach, baked sweet potato (100g)",
+                    snacks: "1 cup fat-free Greek yogurt, handful of almonds (10), apple"
+                },
+                heartDiseaseContent: {
+                    breakfast: "Oatmeal with fat-free milk, berries, 10 almonds, unsweetened coffee",
+                    lunch: "Skinless grilled chicken breast (120g), 1 cup quinoa, steamed vegetables",
+                    dinner: "Grilled fish (120g), baked sweet potato, broccoli, olive oil",
+                    snacks: "Apple, 5 walnuts, fat-free Greek yogurt"
+                },
+                
+                // Workout Plan Content
+                bulkContent: {
+                    day1: "Bench Press: 4x6-8, Incline Dumbbell Press: 4x8-10, Chest Flyes: 3x12, Tricep Pushdowns: 3x10-12",
+                    day2: "Deadlifts: 4x5, Pull-Ups: 4x8-10, Barbell Rows: 4x8, Bicep Curls: 3x10-12",
+                    day3: "Squats: 4x6-8, Leg Press: 4x10, Lunges: 3x12 each leg, Calf Raises: 4x15",
+                    day4: "Overhead Press: 4x8, Lateral Raises: 4x12, Planks: 4x60 sec, Leg Raises: 4x12"
+                },
+                cutContent: {
+                    hiit: "5 min warm-up, 30s sprint/30s rest x10, 5 min cool-down",
+                    upper: "Push-Ups: 3x15-20, Dumbbell Rows: 3x15, Shoulder Press: 3x15, Lat Pulldowns: 3x15",
+                    lower: "Goblet Squats: 3x15, Romanian Deadlifts: 3x15, Leg Press: 3x20, Calf Raises: 4x20",
+                    cardio: "10,000 steps daily minimum, 30-45 min LISS on rest days"
+                },
+                
+                // Sport Plan Content
+                soccerContent: {
+                    day1: "Fitness & Endurance - 5km run, 10x100m sprints",
+                    day2: "Passing & Control - partner passing, ball control drills",
+                    day3: "Dribbling & Shooting - cone drills, shooting practice",
+                    day4: "Agility & Speed - ladder drills, acceleration",
+                    day5: "Game Play - small-sided games, tactical situations"
+                },
+                volleyballContent: {
+                    day1: "Serving & Receiving - underhand/overhand serves, receive drills",
+                    day2: "Passing & Setting - overhead/forearm passes, setting technique",
+                    day3: "Spiking & Offense - approach, timing, hitting lines",
+                    day4: "Blocking & Defense - blocking technique, digging, floor defense"
+                },
+                basketballContent: {
+                    day1: "Dribbling - stationary, between legs, behind back, speed dribble",
+                    day2: "Passing - chest pass, bounce pass, overhead pass, outlet pass",
+                    day3: "Shooting - form shooting, free throws, mid-range, 3-pointers",
+                    day4: "Defense - stance, footwork, lateral slides, closeouts",
+                    day5: "Scrimmage - 5v5 game situations, offensive sets"
+                },
+                tennisContent: {
+                    day1: "Groundstrokes - forehand, backhand, crosscourt, down the line",
+                    day2: "Serve & Volley - serve technique, net play, overhead smashes",
+                    day3: "Footwork - ladder drills, split step, recovery, approach shots",
+                    day4: "Match Play - practice matches, point play, strategy"
+                }
+            },
+            ar: {
+                // Header
+                headerTitle: "📝 مفكرة الصحة واللياقة",
+                headerSubtitle: "تابع مؤشرات صحتك واحصل على توصيات مخصصة",
+                
+                // Calculator
+                calculatorTitle: "📊 حاسبة الصحة",
+                heightLabel: "📏 الطول",
+                heightUnit: "سنتيمتر (سم)",
+                weightLabel: "⚖️ الوزن",
+                weightUnit: "كيلوغرام (كغم)",
+                ageLabel: "🎂 العمر",
+                ageUnit: "سنة",
+                stepsLabel: "👣 الخطوات اليومية",
+                stepsUnit: "متر مشي",
+                waterLabel: "💧 شرب الماء",
+                waterUnit: "لتر (ل)",
+                calculateBtn: "احسب المؤشرات",
+                resetBtn: "إعادة ضبط",
+                
+                // Stats
+                bmiTitle: "مؤشر كتلة الجسم",
+                bmiNotCalculated: "لم يحسب بعد",
+                caloriesTitle: "السعرات",
+                caloriesLabel: "سعرة من المشي",
+                stepsStatTitle: "الخطوات",
+                stepsStatLabel: "متر",
+                waterStatTitle: "الماء",
+                waterStatLabel: "لتر",
+                
+                // Summary
+                summaryTitle: "📋 ملخص الصحة السريع",
+                summaryDefault: 'اضغط "احسب المؤشرات" لعرض الملخص',
+                
+                // BMI Meal Plan
+                bmiMealTitle: "🍽️ خطة وجبات حسب مؤشر كتلة الجسم",
+                viewFullPlanBtn: "عرض خطة الوجبات الكاملة",
+                
+                // Diet Plans
+                dietTitle: "خطط التغذية",
+                weightLossTitle: "🔥 إنقاص الوزن",
+                weightLossDesc: "عجز سعري، بروتين عالي، كربوهيدرات منخفضة",
+                muscleGainTitle: "💪 بناء العضلات",
+                muscleGainDesc: "فائض سعري، بروتين عالي، كربوهيدرات معقدة",
+                normalDietTitle: "⚖️ نظام عادي",
+                normalDietDesc: "مغذيات متوازنة، سعرات صيانة",
+                ketoTitle: "🥑 نظام كيتو",
+                ketoDesc: "دهون عالية، بروتين معتدل، كربوهيدرات منخفضة جداً",
+                diabeticTitle: "🩺 نظام مرضى السكري",
+                diabeticDesc: "مؤشر جلايسيمي منخفض، كربوهيدرات متوازنة، ألياف عالية",
+                heartDiseaseTitle: "❤️ نظام أمراض القلب",
+                heartDiseaseDesc: "قليل الصوديوم، قليل الدهون المشبعة، أطعمة صحية للقلب",
+                
+                // Workout Plans
+                workoutTitle: "خطط التمرين",
+                bulkTitle: "📈 تضخيم",
+                bulkDesc: "أوزان ثقيلة، تكرارات منخفضة، حمل زائد تدريجي",
+                cutTitle: "📉 تنشيف",
+                cutDesc: "تكرارات عالية، كارديو، هايت، صيانة",
+                
+                // Sports Training
+                sportsTitle: "تدريبات رياضية",
+                soccerDesc: "تحمل، رشاقة، تسديد، تمرير",
+                volleyballDesc: "إرسال، ضرب ساحق، صد، دفاع",
+                basketballDesc: "مراوغة، تسديد، دفاع، لياقة",
+                tennisDesc: "ضربات أرضية، إرسال، طائرة، حركة قدم",
+                
+                // Notes & Weight
+                notesWeightTitle: "ملاحظات والوزن",
+                notesPlaceholder: "اكتب ملاحظاتك عن اللياقة هنا...",
+                saveNotesBtn: "💾 حفظ الملاحظات",
+                notesSaved: "✅ تم حفظ الملاحظات بنجاح!",
+                notesEmpty: "⚠️ الرجاء كتابة شيء قبل الحفظ",
+                trackWeightLabel: "سجل وزنك",
+                trackWeightUnit: "كيلوغرام (كغم)",
+                addWeightBtn: "➕ إضافة قياس",
+                noWeightEntries: "لا توجد قياسات وزن بعد",
+                recentWeights: "📊 أحدث القياسات",
+                
+                // BMI Categories
+                underweight: "نقص وزن",
+                normal: "طبيعي",
+                overweight: "زيادة وزن",
+                obese: "سمنة",
+                enterHeightWeight: "أدخل الطول والوزن",
+                
+                // Diet Plan Titles
+                weightLossPlan: "🔥 خطة إنقاص الوزن",
+                muscleGainPlan: "💪 خطة بناء العضلات",
+                normalDietPlan: "⚖️ نظام غذائي متوازن",
+                ketoPlan: "🥑 نظام كيتو الغذائي",
+                diabeticPlan: "🩺 نظام مرضى السكري",
+                heartDiseasePlan: "❤️ نظام أمراض القلب",
+                
+                // Workout Plan Titles
+                bulkPlan: "📈 خطة التضخيم",
+                cutPlan: "📉 خطة التنشيف",
+                
+                // Sport Plan Titles
+                soccerPlan: "⚽ برنامج تدريب كرة القدم",
+                volleyballPlan: "🏐 برنامج تدريب الكرة الطائرة",
+                basketballPlan: "🏀 برنامج تدريب كرة السلة",
+                tennisPlan: "🎾 برنامج تدريب التنس",
+                
+                // BMI Meal Plan Titles
+                underweightPlan: "نقص وزن - خطة زيادة الوزن",
+                normalPlan: "وزن طبيعي - خطة صيانة",
+                overweightPlan: "زيادة وزن - خطة إنقاص",
+                obesePlan: "سمنة - خطة إنقاص متقدمة",
+                
+                // Diet Plan Content - Arabic
+                weightLossContent: {
+                    breakfast: "2 بيضة مسلوقة، شريحة خبز أسمر، تفاحة",
+                    lunch: "صدر دجاج مشوي (150غ)، سلطة خضراء، زيت زيتون، كينوا (100غ)",
+                    dinner: "سلمون مشوي (150غ)، بروكلي مطهو بالبخار، بطاطا حلوة (150غ)",
+                    snacks: "زبادي يوناني، لوز (15غ)، توت"
+                },
+                muscleGainContent: {
+                    breakfast: "3 بيضات كاملة، شوفان مع موز، بروتين واي",
+                    lunch: "صدر دجاج (200غ)، أرز بني (200غ)، أفوكادو، خضار",
+                    dinner: "لحم بقري قليل الدهن (200غ)، بطاطا حلوة، هليون، زيت زيتون",
+                    snacks: "مخفوق بروتين، موز، زبدة فول سوداني"
+                },
+                normalDietContent: {
+                    breakfast: "شوفان مع فواكه، 2 بيضة مسلوقة، قهوة",
+                    lunch: "ساندويش تونا بخبز أسمر، سلطة مشكلة، تفاحة",
+                    dinner: "سمك مشوي، كينوا، خضار مشوية",
+                    snacks: "فواكه، مكسرات، زبادي"
+                },
+                ketoContent: {
+                    breakfast: "بيض مخفوق بالزبدة، أفوكادو، جبن",
+                    lunch: "سلطة كبيرة مع دجاج، زيت زيتون، جبن، مكسرات",
+                    dinner: "سلمون مع هليون، أرز قرنبيط بالزبدة",
+                    snacks: "جبن، مكسرات مكاديميا، كرات دهون كيتو"
+                },
+                diabeticContent: {
+                    breakfast: "2 بيضة مسلوقة، شريحة خبز أسمر، نصف أفوكادو، شاي غير محلى",
+                    lunch: "صدر دجاج مشوي (120غ)، كوب بروكلي، نصف كوب كينوا، سلطة بخل ليمون",
+                    dinner: "سمك مشوي (120غ)، كوب سبانخ مطهو، بطاطا حلوة مشوية (100غ)",
+                    snacks: "كوب زبادي يوناني خالي الدسم، حفنة لوز (10)، تفاحة"
+                },
+                heartDiseaseContent: {
+                    breakfast: "شوفان مع حليب خالي الدسم، توت، 10 حبات لوز، قهوة بدون سكر",
+                    lunch: "صدر دجاج مشوي بدون جلد (120غ)، كوب كينوا، خضار مطهو بالبخار",
+                    dinner: "سمك مشوي (120غ)، بطاطا حلوة مشوية، بروكلي، زيت زيتون",
+                    snacks: "تفاحة، 5 حبات جوز، زبادي يوناني خالي الدسم"
+                },
+                
+                // Workout Plan Content - Arabic
+                bulkContent: {
+                    day1: "بنش بريس: 4x6-8، دمبل إنكلاين: 4x8-10، فلاي صدر: 3x12، تمديد ترايسبس: 3x10-12",
+                    day2: "ديدليفت: 4x5، عقلة: 4x8-10، تجديف بالبار: 4x8، بايبس كيرل: 3x10-12",
+                    day3: "سكوات: 4x6-8، ليغ بريس: 4x10، اندفاع: 3x12 لكل رجل، رفع سمانة: 4x15",
+                    day4: "ضغط أكتاف: 4x8، رفع جانبي: 4x12، بلانك: 4x60 ث، رفع أرجل: 4x12"
+                },
+                cutContent: {
+                    hiit: "5 دقائق إحماء، 30ث ركض سريع/30ث راحة ×10، 5 دقائق تبريد",
+                    upper: "ضغط: 3x15-20، تجديف دمبل: 3x15، ضغط أكتاف: 3x15، سحب لات: 3x15",
+                    lower: "غوبلت سكوات: 3x15، رومانيان ديدليفت: 3x15، ليغ بريس: 3x20، رفع سمانة: 4x20",
+                    cardio: "10,000 خطوة يومياً، 30-45 دقيقة كارديو منخفض الشدة في أيام الراحة"
+                },
+                
+                // Sport Plan Content - Arabic
+                soccerContent: {
+                    day1: "اللياقة والتحمل - جري 5 كم، سباقات 10×100 متر",
+                    day2: "التمرير والاستلام - تمرير ثنائي، تمارين التحكم بالكرة",
+                    day3: "المراوغة والتسديد - تمرير بين أقماع، تسديد على المرمى",
+                    day4: "الرشاقة والسرعة - تمارين سلم، تسارع",
+                    day5: "لعب تطبيقي - مباريات مصغرة، مواقف تكتيكية"
+                },
+                volleyballContent: {
+                    day1: "الإرسال والاستقبال - إرسال سفلي/علوي، استقبال إرسال",
+                    day2: "التمرير والإعداد - تمرير بالأصابع/الساعدين، إعداد",
+                    day3: "الهجوم والضرب الساحق - الاقتراب، التوقيت، الضرب",
+                    day4: "الصد والدفاع - تقنية الصد، إنقاذ الكرات، دفاع أرضي"
+                },
+                basketballContent: {
+                    day1: "المراوغة - ثابتة، بين الأرجل، خلف الظهر، مراوغة سرعة",
+                    day2: "التمرير - صدر، ارتدادي، علوي، تمرير خروج",
+                    day3: "التسديد - تصويب، رميات حرة، منتصف المسافة، ثلاث نقاط",
+                    day4: "الدفاع - وقفة، حركة قدم، زحف جانبي، غلق",
+                    day5: "مباراة تطبيقية - 5 ضد 5، مواقف هجومية"
+                },
+                tennisContent: {
+                    day1: "الضربات الأرضية - أمامية، خلفية، عرضية، مستقيمة",
+                    day2: "الإرسال والطائرة - تقنية الإرسال، لعب الشبكة، الضربات الساحقة",
+                    day3: "حركة القدم - تمارين سلم، خطوة الانقسام، استعادة الوضع",
+                    day4: "مباراة تدريبية - نقاط، استراتيجيات"
+                }
+            }
+        };
+
+        // ============ LANGUAGE FUNCTIONS ============
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            
+            document.getElementById('langEn').classList.toggle('active', lang === 'en');
+            document.getElementById('langAr').classList.toggle('active', lang === 'ar');
+            
+            if (lang === 'ar') {
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.body.classList.add('rtl');
+            } else {
+                document.documentElement.setAttribute('dir', 'ltr');
+                document.body.classList.remove('rtl');
+            }
+            
+            updateTextContent();
+            calculateHealth();
+            displayWeightHistory();
+        }
+
+        function updateTextContent() {
+            const t = translations[currentLanguage];
+            
+            // Header
+            document.getElementById('headerTitle').textContent = t.headerTitle;
+            document.getElementById('headerSubtitle').textContent = t.headerSubtitle;
+            
+            // Calculator
+            document.getElementById('calculatorTitle').textContent = t.calculatorTitle;
+            document.getElementById('heightLabel').textContent = t.heightLabel;
+            document.getElementById('heightUnit').textContent = t.heightUnit;
+            document.getElementById('weightLabel').textContent = t.weightLabel;
+            document.getElementById('weightUnit').textContent = t.weightUnit;
+            document.getElementById('ageLabel').textContent = t.ageLabel;
+            document.getElementById('ageUnit').textContent = t.ageUnit;
+            document.getElementById('stepsLabel').textContent = t.stepsLabel;
+            document.getElementById('stepsUnit').textContent = t.stepsUnit;
+            document.getElementById('waterLabel').textContent = t.waterLabel;
+            document.getElementById('waterUnit').textContent = t.waterUnit;
+            document.getElementById('calculateBtn').textContent = t.calculateBtn;
+            document.getElementById('resetBtn').textContent = t.resetBtn;
+            
+            // Stats
+            document.getElementById('bmiTitle').textContent = t.bmiTitle;
+            document.getElementById('caloriesTitle').textContent = t.caloriesTitle;
+            document.getElementById('caloriesLabel').textContent = t.caloriesLabel;
+            document.getElementById('stepsStatTitle').textContent = t.stepsStatTitle;
+            document.getElementById('stepsStatLabel').textContent = t.stepsStatLabel;
+            document.getElementById('waterStatTitle').textContent = t.waterStatTitle;
+            document.getElementById('waterStatLabel').textContent = t.waterStatLabel;
+            
+            // Summary
+            document.getElementById('summaryTitle').textContent = t.summaryTitle;
+            
+            // BMI Meal Plan
+            document.getElementById('bmiMealTitle').textContent = t.bmiMealTitle;
+            document.getElementById('viewFullPlanBtn').textContent = t.viewFullPlanBtn;
+            
+            // Diet Plans
+            document.getElementById('dietTitle').textContent = t.dietTitle;
+            document.getElementById('weightLossTitle').textContent = t.weightLossTitle;
+            document.getElementById('weightLossDesc').textContent = t.weightLossDesc;
+            document.getElementById('muscleGainTitle').textContent = t.muscleGainTitle;
+            document.getElementById('muscleGainDesc').textContent = t.muscleGainDesc;
+            document.getElementById('normalDietTitle').textContent = t.normalDietTitle;
+            document.getElementById('normalDietDesc').textContent = t.normalDietDesc;
+            document.getElementById('ketoTitle').textContent = t.ketoTitle;
+            document.getElementById('ketoDesc').textContent = t.ketoDesc;
+            document.getElementById('diabeticTitle').textContent = t.diabeticTitle;
+            document.getElementById('diabeticDesc').textContent = t.diabeticDesc;
+            document.getElementById('heartDiseaseTitle').textContent = t.heartDiseaseTitle;
+            document.getElementById('heartDiseaseDesc').textContent = t.heartDiseaseDesc;
+            
+            // Workout Plans
+            document.getElementById('workoutTitle').textContent = t.workoutTitle;
+            document.getElementById('bulkTitle').textContent = t.bulkTitle;
+            document.getElementById('bulkDesc').textContent = t.bulkDesc;
+            document.getElementById('cutTitle').textContent = t.cutTitle;
+            document.getElementById('cutDesc').textContent = t.cutDesc;
+            
+            // Sports Training
+            document.getElementById('sportsTitle').textContent = t.sportsTitle;
+            document.getElementById('soccerDesc').textContent = t.soccerDesc;
+            document.getElementById('volleyballDesc').textContent = t.volleyballDesc;
+            document.getElementById('basketballDesc').textContent = t.basketballDesc;
+            document.getElementById('tennisDesc').textContent = t.tennisDesc;
+            
+            // Notes & Weight
+            document.getElementById('notesWeightTitle').textContent = t.notesWeightTitle;
+            document.getElementById('userNotes').placeholder = t.notesPlaceholder;
+            document.getElementById('saveNotesBtn').textContent = t.saveNotesBtn;
+            document.getElementById('trackWeightLabel').textContent = t.trackWeightLabel;
+            document.getElementById('trackWeightUnit').textContent = t.trackWeightUnit;
+            document.getElementById('addWeightBtn').textContent = t.addWeightBtn;
+        }
+
+        // ============ HEALTH CALCULATOR ============
+        function calculateHealth() {
+            const heightCm = parseFloat(document.getElementById('height').value) || 0;
+            const weight = parseFloat(document.getElementById('weight').value) || 0;
+            const steps = parseFloat(document.getElementById('steps').value) || 0;
+            const water = parseFloat(document.getElementById('water').value) || 0;
+
+            const heightM = heightCm / 100;
+
+            document.getElementById('stepsValue').textContent = steps.toFixed(0);
+            document.getElementById('waterValue').textContent = water.toFixed(1);
+
+            let bmi = 0;
+            let bmiCategory = '';
+            let bmiColor = '';
+            const t = translations[currentLanguage];
+            
+            if (heightM > 0 && weight > 0) {
+                bmi = weight / (heightM * heightM);
+                document.getElementById('bmiValue').textContent = bmi.toFixed(1);
+                
+                if (bmi < 18.5) {
+                    bmiCategory = t.underweight;
+                    bmiColor = '#ffc107';
+                } else if (bmi < 25) {
+                    bmiCategory = t.normal;
+                    bmiColor = '#28a745';
+                } else if (bmi < 30) {
+                    bmiCategory = t.overweight;
+                    bmiColor = '#fd7e14';
+                } else {
+                    bmiCategory = t.obese;
+                    bmiColor = '#dc3545';
+                }
+                
+                document.getElementById('bmiCategory').textContent = bmiCategory;
+                document.getElementById('bmiCategory').style.color = bmiColor;
+                document.getElementById('bmiCategory').style.fontWeight = 'bold';
+                
+                document.getElementById('bmiMealPlanContainer').style.display = 'block';
+                generateBMIMealPlan(bmi, bmiCategory, heightCm, weight);
+            } else {
+                document.getElementById('bmiValue').textContent = '-';
+                document.getElementById('bmiCategory').textContent = t.enterHeightWeight;
+                document.getElementById('bmiCategory').style.color = '#6c757d';
+                document.getElementById('bmiCategory').style.fontWeight = 'normal';
+                document.getElementById('bmiMealPlanContainer').style.display = 'none';
+            }
+
+            let caloriesBurned = 0;
+            if (steps > 0 && weight > 0) {
+                caloriesBurned = steps * weight * 0.04;
+                document.getElementById('caloriesValue').textContent = Math.round(caloriesBurned);
+            } else {
+                document.getElementById('caloriesValue').textContent = '-';
+            }
+
+            let summary = '';
+            
+            if (heightCm > 0 && weight > 0) {
+                summary += `• ${t.bmiTitle}: ${bmi.toFixed(1)} (${bmiCategory})<br>`;
+                
+                const minWeight = (18.5 * heightM * heightM).toFixed(1);
+                const maxWeight = (24.9 * heightM * heightM).toFixed(1);
+                summary += `• Healthy weight: ${minWeight}kg - ${maxWeight}kg<br>`;
+                
+                if (weight < minWeight) {
+                    summary += `• Need to gain ${(minWeight - weight).toFixed(1)}kg<br>`;
+                } else if (weight > maxWeight) {
+                    summary += `• Need to lose ${(weight - maxWeight).toFixed(1)}kg<br>`;
+                } else {
+                    summary += `• ✅ Healthy weight!<br>`;
+                }
+            }
+            
+            if (caloriesBurned > 0) {
+                summary += `• 🔥 Calories burned: ${Math.round(caloriesBurned)} kcal<br>`;
+            }
+            
+            if (steps > 0) {
+                if (steps < 3000) summary += `• 🚶 Try to reach 5000m<br>`;
+                else if (steps < 5000) summary += `• 👍 Good steps, aim for 5000m+<br>`;
+                else summary += `• 🎯 Great step count!<br>`;
+            }
+            
+            if (water > 0 && weight > 0) {
+                const recWater = (weight * 0.033).toFixed(1);
+                if (water < recWater) summary += `• 💧 Need ${(recWater - water).toFixed(1)}L more water<br>`;
+                else summary += `• 💯 Perfect hydration!<br>`;
+            }
+            
+            if (summary === '') {
+                summary = t.summaryDefault;
+            }
+            
+            document.getElementById('healthSummary').innerHTML = summary;
+        }
+
+        function generateBMIMealPlan(bmi, category, heightCm, weight) {
+            let mealPlan = '';
+            const t = translations[currentLanguage];
+            
+            if (bmi < 18.5) {
+                mealPlan = `📌 ${t.underweightPlan}<br>• 2500-2800 kcal/day<br>• High protein, healthy fats, complex carbs<br>• 5-6 meals per day`;
+            } else if (bmi >= 18.5 && bmi < 25) {
+                mealPlan = `📌 ${t.normalPlan}<br>• 2000-2200 kcal/day<br>• Balanced macros, whole foods<br>• 3-4 meals per day`;
+            } else if (bmi >= 25 && bmi < 30) {
+                mealPlan = `📌 ${t.overweightPlan}<br>• 1600-1800 kcal/day<br>• High protein, low carb, more vegetables<br>• 4-5 small meals`;
+            } else {
+                mealPlan = `📌 ${t.obesePlan}<br>• 1400-1600 kcal/day<br>• Very low carb, high protein<br>• Consult a doctor before starting`;
+            }
+            
+            document.getElementById('bmiMealPlan').innerHTML = mealPlan;
+        }
+
+        function showBMIMealPlanModal() {
+            const heightCm = parseFloat(document.getElementById('height').value) || 0;
+            const weight = parseFloat(document.getElementById('weight').value) || 0;
+            const heightM = heightCm / 100;
+            const bmi = weight / (heightM * heightM);
+            
+            const t = translations[currentLanguage];
+            let content = '';
+            
+            if (bmi < 18.5) {
+                content = `
+                    <div class="plan-section">
+                        <h4 style="background: #ffc107; color: #000;">${t.underweightPlan}</h4>
+                        <ul class="plan-list">
+                            <li><strong>🍳 ${currentLanguage === 'ar' ? 'الإفطار' : 'Breakfast'}:</strong> ${t.weightLossContent.breakfast}</li>
+                            <li><strong>🥗 ${currentLanguage === 'ar' ? 'الغداء' : 'Lunch'}:</strong> ${t.weightLossContent.lunch}</li>
+                            <li><strong>🥘 ${currentLanguage === 'ar' ? 'العشاء' : 'Dinner'}:</strong> ${t.weightLossContent.dinner}</li>
+                            <li><strong>🥜 ${currentLanguage === 'ar' ? 'وجبات خفيفة' : 'Snacks'}:</strong> ${t.weightLossContent.snacks}</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (bmi >= 18.5 && bmi < 25) {
+                content = `
+                    <div class="plan-section">
+                        <h4 style="background: #28a745; color: white;">${t.normalPlan}</h4>
+                        <ul class="plan-list">
+                            <li><strong>🍳 ${currentLanguage === 'ar' ? 'الإفطار' : 'Breakfast'}:</strong> ${t.normalDietContent.breakfast}</li>
+                            <li><strong>🥗 ${currentLanguage === 'ar' ? 'الغداء' : 'Lunch'}:</strong> ${t.normalDietContent.lunch}</li>
+                            <li><strong>🥘 ${currentLanguage === 'ar' ? 'العشاء' : 'Dinner'}:</strong> ${t.normalDietContent.dinner}</li>
+                            <li><strong>🥜 ${currentLanguage === 'ar' ? 'وجبات خفيفة' : 'Snacks'}:</strong> ${t.normalDietContent.snacks}</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (bmi >= 25 && bmi < 30) {
+                content = `
+                    <div class="plan-section">
+                        <h4 style="background: #fd7e14; color: white;">${t.overweightPlan}</h4>
+                        <ul class="plan-list">
+                            <li><strong>🍳 ${currentLanguage === 'ar' ? 'الإفطار' : 'Breakfast'}:</strong> ${t.weightLossContent.breakfast}</li>
+                            <li><strong>🥗 ${currentLanguage === 'ar' ? 'الغداء' : 'Lunch'}:</strong> ${t.weightLossContent.lunch}</li>
+                            <li><strong>🥘 ${currentLanguage === 'ar' ? 'العشاء' : 'Dinner'}:</strong> ${t.weightLossContent.dinner}</li>
+                            <li><strong>🥜 ${currentLanguage === 'ar' ? 'وجبات خفيفة' : 'Snacks'}:</strong> ${t.weightLossContent.snacks}</li>
+                        </ul>
+                    </div>
+                `;
+            } else {
+                content = `
+                    <div class="plan-section">
+                        <h4 style="background: #dc3545; color: white;">${t.obesePlan}</h4>
+                        <ul class="plan-list">
+                            <li><strong>🍳 ${currentLanguage === 'ar' ? 'الإفطار' : 'Breakfast'}:</strong> ${t.weightLossContent.breakfast}</li>
+                            <li><strong>🥗 ${currentLanguage === 'ar' ? 'الغداء' : 'Lunch'}:</strong> ${t.weightLossContent.lunch}</li>
+                            <li><strong>🥘 ${currentLanguage === 'ar' ? 'العشاء' : 'Dinner'}:</strong> ${t.weightLossContent.dinner}</li>
+                            <li><strong>🥜 ${currentLanguage === 'ar' ? 'وجبات خفيفة' : 'Snacks'}:</strong> ${t.weightLossContent.snacks}</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('modalTitle').innerHTML = t.bmiMealTitle;
+            document.getElementById('modalBody').innerHTML = content;
+            document.getElementById('detailModal').style.display = 'flex';
+        }
+
+        function resetForm() {
+            document.getElementById('height').value = '';
+            document.getElementById('weight').value = '';
+            document.getElementById('age').value = '';
+            document.getElementById('steps').value = '';
+            document.getElementById('water').value = '';
+            
+            document.getElementById('bmiValue').textContent = '-';
+            document.getElementById('bmiCategory').textContent = translations[currentLanguage].bmiNotCalculated;
+            document.getElementById('bmiCategory').style.color = '#6c757d';
+            document.getElementById('bmiCategory').style.fontWeight = 'normal';
+            document.getElementById('stepsValue').textContent = '-';
+            document.getElementById('waterValue').textContent = '-';
+            document.getElementById('caloriesValue').textContent = '-';
+            document.getElementById('healthSummary').innerHTML = translations[currentLanguage].summaryDefault;
+            document.getElementById('bmiMealPlanContainer').style.display = 'none';
+        }
+
+        // ============ DIET PLANS - FULLY TRANSLATED ============
+        function showDietPlan(plan) {
+            const t = translations[currentLanguage];
+            let title = '';
+            let content = '';
+            
+            if (plan === 'weight-loss') {
+                title = t.weightLossPlan;
+                content = `
+                    <div class="plan-section">
+                        <h4>${currentLanguage === 'ar' ? 'نظام عجز سعري' : 'Calorie Deficit Diet'}</h4>
+                        <ul class="plan-list">
+                            <li><strong>🍳 ${currentLanguage === 'ar' ? 'الإفطار' : 'Breakfast'}:</strong> ${t.weightLossContent.breakfast}</li>
+                            <li><strong>🥗 ${currentLanguage === 'ar' ? 'الغداء' : 'Lunch'}:</strong> ${t.weightLossContent.lunch}</li>
+                            <li><strong>🐟 ${currentLanguage === 'ar' ? 'العشاء' : 'Dinner'}:</strong> ${t.weightLossContent.dinner}</li>
+                            <li><strong>🥜 ${currentLanguage === 'ar' ? 'وجبات خفيفة' : 'Snacks'}:</strong> ${t.weightLossContent.snacks}</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (plan === 'muscle-gain') {
+                title = t.muscleGainPlan;
+                content = `
+                    <div class="plan-section">
+                        <h4>${currentLanguage === 'ar' ? 'فائض سعري' : 'Calorie Surplus Diet'}</h4>
+                        <ul class="plan-list">
+                            <li><strong>🍳 ${currentLanguage === 'ar' ? 'الإفطار' : 'Breakfast'}:</strong> ${t.muscleGainContent.breakfast}</li>
+                            <li><strong>🍚 ${currentLanguage === 'ar' ? 'الغداء' : 'Lunch'}:</strong> ${t.muscleGainContent.lunch}</li>
+                            <li><strong>🥩 ${currentLanguage === 'ar' ? 'العشاء' : 'Dinner'}:</strong> ${t.muscleGainContent.dinner}</li>
+                            <li><strong>🥛 ${currentLanguage === 'ar' ? 'بعد التمرين' : 'Post-Workout'}:</strong> ${t.muscleGainContent.snacks}</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (plan === 'normal') {
+                title = t.normalDietPlan;
+                content = `
+                    <div class="plan-section">
+                        <h4>${currentLanguage === 'ar' ? 'سعرات الصيانة' : 'Maintenance Calories'}</h4>
+                        <ul class="plan-list">
+                            <li><strong>🍞 ${currentLanguage === 'ar' ? 'الإفطار' : 'Breakfast'}:</strong> ${t.normalDietContent.breakfast}</li>
+                            <li><strong>🥗 ${currentLanguage === 'ar' ? 'الغداء' : 'Lunch'}:</strong> ${t.normalDietContent.lunch}</li>
+                            <li><strong>🍗 ${currentLanguage === 'ar' ? 'العشاء' : 'Dinner'}:</strong> ${t.normalDietContent.dinner}</li>
+                            <li><strong>🥤 ${currentLanguage === 'ar' ? 'وجبات خفيفة' : 'Snacks'}:</strong> ${t.normalDietContent.snacks}</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (plan === 'keto') {
+                title = t.ketoPlan;
+                content = `
+                    <div class="plan-section">
+                        <h4>${currentLanguage === 'ar' ? 'نظام كيتو' : 'Keto Diet'}</h4>
+                        <ul class="plan-list">
+                            <li><strong>🍳 ${currentLanguage === 'ar' ? 'الإفطار' : 'Breakfast'}:</strong> ${t.ketoContent.breakfast}</li>
+                            <li><strong>🥗 ${currentLanguage === 'ar' ? 'الغداء' : 'Lunch'}:</strong> ${t.ketoContent.lunch}</li>
+                            <li><strong>🐟 ${currentLanguage === 'ar' ? 'العشاء' : 'Dinner'}:</strong> ${t.ketoContent.dinner}</li>
+                            <li><strong>🧀 ${currentLanguage === 'ar' ? 'وجبات خفيفة' : 'Snacks'}:</strong> ${t.ketoContent.snacks}</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (plan === 'diabetic') {
+                title = t.diabeticPlan;
+                content = `
+                    <div class="plan-section">
+                        <h4 style="background: #17a2b8;">${currentLanguage === 'ar' ? 'نظام منخفض المؤشر الجلايسيمي' : 'Low Glycemic Index Diet'}</h4>
+                        <ul class="plan-list">
+                            <li><strong>🍳 ${currentLanguage === 'ar' ? 'الإفطار' : 'Breakfast'}:</strong> ${t.diabeticContent.breakfast}</li>
+                            <li><strong>🥗 ${currentLanguage === 'ar' ? 'الغداء' : 'Lunch'}:</strong> ${t.diabeticContent.lunch}</li>
+                            <li><strong>🐟 ${currentLanguage === 'ar' ? 'العشاء' : 'Dinner'}:</strong> ${t.diabeticContent.dinner}</li>
+                            <li><strong>🥜 ${currentLanguage === 'ar' ? 'وجبات خفيفة' : 'Snacks'}:</strong> ${t.diabeticContent.snacks}</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (plan === 'heart-disease') {
+                title = t.heartDiseasePlan;
+                content = `
+                    <div class="plan-section">
+                        <h4 style="background: #dc3545;">${currentLanguage === 'ar' ? 'نظام صحي للقلب' : 'Heart-Healthy Diet'}</h4>
+                        <ul class="plan-list">
+                            <li><strong>🍳 ${currentLanguage === 'ar' ? 'الإفطار' : 'Breakfast'}:</strong> ${t.heartDiseaseContent.breakfast}</li>
+                            <li><strong>🥗 ${currentLanguage === 'ar' ? 'الغداء' : 'Lunch'}:</strong> ${t.heartDiseaseContent.lunch}</li>
+                            <li><strong>🐟 ${currentLanguage === 'ar' ? 'العشاء' : 'Dinner'}:</strong> ${t.heartDiseaseContent.dinner}</li>
+                            <li><strong>🥜 ${currentLanguage === 'ar' ? 'وجبات خفيفة' : 'Snacks'}:</strong> ${t.heartDiseaseContent.snacks}</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('modalTitle').innerHTML = title;
+            document.getElementById('modalBody').innerHTML = content;
+            document.getElementById('detailModal').style.display = 'flex';
+        }
+
+        // ============ WORKOUT PLANS - FULLY TRANSLATED ============
+        function showWorkoutPlan(plan) {
+            const t = translations[currentLanguage];
+            let title = '';
+            let content = '';
+            
+            if (plan === 'bulk') {
+                title = t.bulkPlan;
+                content = `
+                    <div class="plan-section">
+                        <h4>${currentLanguage === 'ar' ? 'اليوم 1: الصدر والترايسبس' : 'Day 1: Chest & Triceps'}</h4>
+                        <ul class="plan-list">
+                            <li>🏋️ ${t.bulkContent.day1}</li>
+                        </ul>
+                        <h4>${currentLanguage === 'ar' ? 'اليوم 2: الظهر والبايبس' : 'Day 2: Back & Biceps'}</h4>
+                        <ul class="plan-list">
+                            <li>🏋️ ${t.bulkContent.day2}</li>
+                        </ul>
+                        <h4>${currentLanguage === 'ar' ? 'اليوم 3: الأرجل' : 'Day 3: Legs'}</h4>
+                        <ul class="plan-list">
+                            <li>🏋️ ${t.bulkContent.day3}</li>
+                        </ul>
+                        <h4>${currentLanguage === 'ar' ? 'اليوم 4: الأكتاف والبطن' : 'Day 4: Shoulders & Abs'}</h4>
+                        <ul class="plan-list">
+                            <li>🏋️ ${t.bulkContent.day4}</li>
+                        </ul>
+                    </div>
+                `;
+            } else {
+                title = t.cutPlan;
+                content = `
+                    <div class="plan-section">
+                        <h4>${currentLanguage === 'ar' ? 'كارديو عالي الكثافة (HIIT)' : 'HIIT Cardio'} (3x/week)</h4>
+                        <ul class="plan-list">
+                            <li>🏃 ${t.cutContent.hiit}</li>
+                        </ul>
+                        <h4>${currentLanguage === 'ar' ? 'الجزء العلوي' : 'Upper Body'} (3x/week)</h4>
+                        <ul class="plan-list">
+                            <li>🏋️ ${t.cutContent.upper}</li>
+                        </ul>
+                        <h4>${currentLanguage === 'ar' ? 'الجزء السفلي' : 'Lower Body'} (2x/week)</h4>
+                        <ul class="plan-list">
+                            <li>🏋️ ${t.cutContent.lower}</li>
+                        </ul>
+                        <h4>${currentLanguage === 'ar' ? 'الكارديو' : 'Cardio'} (${currentLanguage === 'ar' ? 'يومي' : 'Daily'})</h4>
+                        <ul class="plan-list">
+                            <li>🚶 ${t.cutContent.cardio}</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('modalTitle').innerHTML = title;
+            document.getElementById('modalBody').innerHTML = content;
+            document.getElementById('detailModal').style.display = 'flex';
+        }
+
+        // ============ SPORTS PLANS - FULLY TRANSLATED ============
+        function showSportPlan(sport) {
+            const t = translations[currentLanguage];
+            let title = '';
+            let content = '';
+            
+            if (sport === 'soccer') {
+                title = t.soccerPlan;
+                content = `
+                    <div class="plan-section">
+                        <h4>⚽ ${title} - 5 ${currentLanguage === 'ar' ? 'أيام/أسبوع' : 'Days/Week'}</h4>
+                        <ul class="plan-list">
+                            <li><strong>${currentLanguage === 'ar' ? 'اليوم 1' : 'Day 1'}:</strong> ${t.soccerContent.day1}</li>
+                            <li><strong>${currentLanguage === 'ar' ? 'اليوم 2' : 'Day 2'}:</strong> ${t.soccerContent.day2}</li>
+                            <li><strong>${currentLanguage === 'ar' ? 'اليوم 3' : 'Day 3'}:</strong> ${t.soccerContent.day3}</li>
+                            <li><strong>${currentLanguage === 'ar' ? 'اليوم 4' : 'Day 4'}:</strong> ${t.soccerContent.day4}</li>
+                            <li><strong>${currentLanguage === 'ar' ? 'اليوم 5' : 'Day 5'}:</strong> ${t.soccerContent.day5}</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (sport === 'volleyball') {
+                title = t.volleyballPlan;
+                content = `
+                    <div class="plan-section">
+                        <h4>🏐 ${title} - 4 ${currentLanguage === 'ar' ? 'أيام/أسبوع' : 'Days/Week'}</h4>
+                        <ul class="plan-list">
+                            <li><strong>${currentLanguage === 'ar' ? 'اليوم 1' : 'Day 1'}:</strong> ${t.volleyballContent.day1}</li>
+                            <li><strong>${currentLanguage === 'ar' ? 'اليوم 2' : 'Day 2'}:</strong> ${t.volleyballContent.day2}</li>
+                            <li><strong>${currentLanguage === 'ar' ? 'اليوم 3' : 'Day 3'}:</strong> ${t.volleyballContent.day3}</li>
+                            <li><strong>${currentLanguage === 'ar' ? 'اليوم 4' : 'Day 4'}:</strong> ${t.volleyballContent.day4}</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (sport === 'basketball') {
+                title = t.basketballPlan;
+                content = `
+                    <div class="plan-section">
+                        <h4>🏀 ${title} - 5 ${currentLanguage === 'ar' ? 'أيام/أسبوع' : 'Days/Week'}</h4>
+                        <ul class="plan-list">
+                            <li><strong>${currentLanguage === 'ar' ? 'اليوم 1' : 'Day 1'}:</strong> ${t.basketballContent.day1}</li>
+                            <li><strong>${currentLanguage === 'ar' ? 'اليوم 2' : 'Day 2'}:</strong> ${t.basketballContent.day2}</li>
+                            <li><strong>${currentLanguage === 'ar' ? 'اليوم 3' : 'Day 3'}:</strong> ${t.basketballContent.day3}</li>
+                            <li><strong>${currentLanguage === 'ar' ? 'اليوم 4' : 'Day 4'}:</strong> ${t.basketballContent.day4}</li>
+                            <li><strong>${currentLanguage === 'ar' ? 'اليوم 5' : 'Day 5'}:</strong> ${t.basketballContent.day5}</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (sport === 'tennis') {
+                title = t.tennisPlan;
+                content = `
+                    <div class="plan-section">
+                        <h4>🎾 ${title} - 4 ${currentLanguage === 'ar' ? 'أيام/أسبوع' : 'Days/Week'}</h4>
+                        <ul class="plan-list">
+                            <li><strong>${currentLanguage === 'ar' ? 'اليوم 1' : 'Day 1'}:</strong> ${t.tennisContent.day1}</li>
+                            <li><strong>${currentLanguage === 'ar' ? 'اليوم 2' : 'Day 2'}:</strong> ${t.tennisContent.day2}</li>
+                            <li><strong>${currentLanguage === 'ar' ? 'اليوم 3' : 'Day 3'}:</strong> ${t.tennisContent.day3}</li>
+                            <li><strong>${currentLanguage === 'ar' ? 'اليوم 4' : 'Day 4'}:</strong> ${t.tennisContent.day4}</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('modalTitle').innerHTML = title;
+            document.getElementById('modalBody').innerHTML = content;
+            document.getElementById('detailModal').style.display = 'flex';
+        }
+
+        // ============ NOTES TRACKER ============
+        function saveNotes() {
+            const notes = document.getElementById('userNotes').value;
+            const t = translations[currentLanguage];
+            
+            if (notes.trim() === '') {
+                document.getElementById('notesSaveStatus').innerHTML = t.notesEmpty;
+                document.getElementById('notesSaveStatus').style.color = '#dc3545';
+            } else {
+                localStorage.setItem('fitnessNotes', notes);
+                document.getElementById('notesSaveStatus').innerHTML = t.notesSaved;
+                document.getElementById('notesSaveStatus').style.color = '#28a745';
+                
+                setTimeout(() => {
+                    document.getElementById('notesSaveStatus').innerHTML = '';
+                }, 3000);
+            }
+        }
+
+        // ============ WEIGHT TRACKER ============
+        function loadWeightHistory() {
+            const saved = localStorage.getItem('weightEntries');
+            if (saved) {
+                weightEntries = JSON.parse(saved);
+            }
+            displayWeightHistory();
+        }
+
+        function addWeightEntry() {
+            const weight = parseFloat(document.getElementById('trackerWeight').value);
+            const t = translations[currentLanguage];
+            
+            if (!weight || weight <= 0) {
+                alert(currentLanguage === 'ar' ? 'الرجاء إدخال وزن صحيح' : 'Please enter a valid weight');
+                return;
+            }
+            
+            const dateFormat = currentLanguage === 'ar' ? 'ar-EG' : 'en-US';
+            const entry = {
+                weight: weight,
+                date: new Date().toLocaleDateString(dateFormat, { 
+                    month: 'short', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+            
+            weightEntries.unshift(entry);
+            localStorage.setItem('weightEntries', JSON.stringify(weightEntries));
+            
+            displayWeightHistory();
+            document.getElementById('trackerWeight').value = '';
+        }
+
+        function deleteWeightEntry(index) {
+            weightEntries.splice(index, 1);
+            localStorage.setItem('weightEntries', JSON.stringify(weightEntries));
+            displayWeightHistory();
+        }
+
+        function displayWeightHistory() {
+            const historyDiv = document.getElementById('weightHistory');
+            const t = translations[currentLanguage];
+            
+            if (weightEntries.length === 0) {
+                historyDiv.innerHTML = `<p style="color: #6c757d; text-align: center;">${t.noWeightEntries}</p>`;
+                return;
+            }
+            
+            let html = `<h4 style="margin-bottom: 10px; font-size: 14px;">${t.recentWeights}</h4>`;
+            
+            weightEntries.slice(0, 5).forEach((entry, index) => {
+                html += `
+                    <div class="weight-entry">
+                        <span><strong>${entry.weight} kg</strong> - ${entry.date}</span>
+                        <span class="delete-weight" onclick="deleteWeightEntry(${index})">✕</span>
+                    </div>
+                `;
+            });
+            
+            historyDiv.innerHTML = html;
+        }
+
+        // ============ MODAL FUNCTIONS ============
+        function closeModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+
+        // ============ INITIALIZATION ============
+        window.onload = function() {
+            const savedNotes = localStorage.getItem('fitnessNotes');
+            if (savedNotes) {
+                document.getElementById('userNotes').value = savedNotes;
+            }
+            
+            loadWeightHistory();
+            calculateHealth();
+            updateTextContent();
+        };
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('detailModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        };
+    </script>
+</body>
+</html>
